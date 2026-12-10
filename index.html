@@ -390,7 +390,7 @@
             <input type="number" id="valorLavagem" min="0" step="100" value="0" />
           </div>
           <div class="row">
-            <label for="clientLavagem">VALOR PARA O CLIENTE (70%)</label>
+            <label for="clientLavagem">VALOR PARA O CLIENTE (65%)</label>
             <input type="text" id="clientLavagem" readonly value="R$ 0,00" />
           </div>
         </div>
@@ -414,63 +414,6 @@
             <input type="text" id="totalBackpack" readonly value="R$ 0,00" />
           </div>
         </div>
-
-        <div class="card">
-          <div class="section-title">Metafetamina</div>
-          <div class="row">
-            <label for="partnershipMethamphetamine">Parceria</label>
-            <input type="checkbox" id="partnershipMethamphetamine" />
-          </div>
-          <div class="row">
-            <span class="value" id="methamphetamineUnitPrice">R$ 600,00</span>
-            <label>Valor unitário</label>
-          </div>
-          <div class="row">
-            <label for="qtyMethamphetamine">QUANTIDADE</label>
-            <input type="number" id="qtyMethamphetamine" min="0" step="1" value="0" />
-          </div>
-          <div class="row">
-            <label for="totalMethamphetamine">VALOR TOTAL</label>
-            <input type="text" id="totalMethamphetamine" readonly value="R$ 0,00" />
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-title">Maçarico</div>
-          <div class="row">
-            <label for="partnershipTorch">Parceria</label>
-            <input type="checkbox" id="partnershipTorch" />
-          </div>
-          <div class="row">
-            <span class="value" id="torchUnitPrice">R$ 10.000,00</span>
-            <label>Valor unitário</label>
-          </div>
-          <div class="row">
-            <label for="qtyTorch">QUANTIDADE</label>
-            <input type="number" id="qtyTorch" min="0" step="1" value="0" />
-          </div>
-          <div class="row">
-            <label for="totalTorch">VALOR TOTAL</label>
-            <input type="text" id="totalTorch" readonly value="R$ 0,00" />
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-title">Itens +18</div>
-          <div class="row">
-            <label for="valorItem18">VALOR BRUTO</label>
-            <input type="number" id="valorItem18" min="0" step="100" value="0" />
-          </div>
-          <div class="sale-breakdown">
-            <div class="breakdown-item">
-              <span>Cliente (70%)</span>
-              <strong id="item18ClientShare">R$ 0,00</strong>
-            </div>
-            <div class="breakdown-item">
-              <span>Nós (30%)</span>
-              <strong id="item18OurShare">R$ 0,00</strong>
-            </div>
-          </div>
           <div class="row">
             <label for="clientItem18">70% CLIENTE</label>
             <input type="text" id="clientItem18" readonly value="R$ 0,00" />
@@ -495,18 +438,14 @@
 
       <aside class="side-panel">
         <h3>Regra do novo produto</h3>
-        <p>Na lavagem de dinheiro, 70% fica com o cliente e 30% com a FAC. Nos itens +18, 70% fica com o cliente e 30% conosco. A comissão é paga pela liderança e gerência.</p>
+        <p>Na lavagem, 65% fica com o cliente e 35% com a FAC. A comissão é paga pela liderança e gerência.</p>
 
         <div class="group">
           <strong>Valores</strong>
           <ul>
             <li>Mochila com parceria: R$ 24.000</li>
             <li>Mochila sem parceria: R$ 36.000</li>
-            <li>Metafetamina com parceria: R$ 540; sem parceria: R$ 600</li>
-            <li>Maçarico com parceria: R$ 7.000; sem parceria: R$ 10.000</li>
-            <li>Lavagem de dinheiro: 70% para o cliente e 30% para a FAC</li>
-            <li>Taxa dos itens +18: 30%</li>
-            <li>Cliente recebe nos itens +18: 70%</li>
+            <li>Lavagem: 65% para o cliente e 35% para a FAC</li>
           </ul>
         </div>
       </aside>
@@ -536,22 +475,6 @@
     const backpackUnitPriceLabel = getInput('backpackUnitPrice');
     const totalBackpackInput = getInput('totalBackpack');
 
-    const partnershipMethamphetamineCheckbox = getInput('partnershipMethamphetamine');
-    const methamphetamineQtyInput = getInput('qtyMethamphetamine');
-    const methamphetamineUnitPriceLabel = getInput('methamphetamineUnitPrice');
-    const totalMethamphetamineInput = getInput('totalMethamphetamine');
-
-    const partnershipTorchCheckbox = getInput('partnershipTorch');
-    const torchQtyInput = getInput('qtyTorch');
-    const torchUnitPriceLabel = getInput('torchUnitPrice');
-    const totalTorchInput = getInput('totalTorch');
-
-    const valorItem18Input = getInput('valorItem18');
-    const clientItem18Input = getInput('clientItem18');
-    const ourItem18Input = getInput('ourItem18');
-    const item18ClientShare = getInput('item18ClientShare');
-    const item18OurShare = getInput('item18OurShare');
-
     const soldList = getInput('soldList');
 
     const lastUpdate = getInput('lastUpdate');
@@ -559,7 +482,7 @@
 
     const updateLavagem = () => {
       const total = Number(valorLavagemInput.value) || 0;
-      clientLavagemInput.value = money(total * 0.7);
+      clientLavagemInput.value = money(total * 0.65);
     };
 
     const updateBackpack = () => {
@@ -571,46 +494,13 @@
       totalBackpackInput.value = money(total);
     };
 
-    const updateMethamphetamine = () => {
-      const unitPrice = partnershipMethamphetamineCheckbox.checked ? 540 : 600;
-      const qty = Number(methamphetamineQtyInput.value) || 0;
-
-      methamphetamineUnitPriceLabel.textContent = money(unitPrice);
-      totalMethamphetamineInput.value = money(qty * unitPrice);
-    };
-
-    const updateTorch = () => {
-      const unitPrice = partnershipTorchCheckbox.checked ? 7000 : 10000;
-      const qty = Number(torchQtyInput.value) || 0;
-
-      torchUnitPriceLabel.textContent = money(unitPrice);
-      totalTorchInput.value = money(qty * unitPrice);
-    };
-
-    const updateItem18 = () => {
-      const total = Number(valorItem18Input.value) || 0;
-      const clientShare = total * 0.7;
-      const ourShare = total * 0.3;
-
-      clientItem18Input.value = money(clientShare);
-      ourItem18Input.value = money(ourShare);
-      item18ClientShare.textContent = money(clientShare);
-      item18OurShare.textContent = money(ourShare);
-    };
-
     const updateAll = () => {
       updateLavagem();
       updateBackpack();
-      updateMethamphetamine();
-      updateTorch();
-      updateItem18();
 
       const items = [];
       const valorLavagem = Number(valorLavagemInput.value) || 0;
       const qBackpack = Number(backpackQtyInput.value) || 0;
-      const qMethamphetamine = Number(methamphetamineQtyInput.value) || 0;
-      const qTorch = Number(torchQtyInput.value) || 0;
-      const valorItem18 = Number(valorItem18Input.value) || 0;
 
       if (valorLavagem > 0) {
         items.push(`Lavagem — ${money(valorLavagem)}`);
@@ -621,31 +511,12 @@
         items.push(`${qBackpack}x Mochila — ${money(qBackpack * backpackPrice)}`);
       }
 
-      if (qMethamphetamine > 0) {
-        const unitPrice = partnershipMethamphetamineCheckbox.checked ? 540 : 600;
-        items.push(`${qMethamphetamine}x Metafetamina — ${money(qMethamphetamine * unitPrice)}`);
-      }
-
-      if (qTorch > 0) {
-        const unitPrice = partnershipTorchCheckbox.checked ? 7000 : 10000;
-        items.push(`${qTorch}x Maçarico — ${money(qTorch * unitPrice)}`);
-      }
-
-      if (valorItem18 > 0) {
-        items.push(`Itens +18 — ${money(valorItem18)}`);
-      }
-
       soldList.innerHTML = items.length ? items.join('<br>') : 'Nenhum item selecionado';
     };
 
     valorLavagemInput.addEventListener('input', updateAll);
     partnershipBackpackCheckbox.addEventListener('change', updateAll);
     backpackQtyInput.addEventListener('input', updateAll);
-    partnershipMethamphetamineCheckbox.addEventListener('change', updateAll);
-    methamphetamineQtyInput.addEventListener('input', updateAll);
-    partnershipTorchCheckbox.addEventListener('change', updateAll);
-    torchQtyInput.addEventListener('input', updateAll);
-    valorItem18Input.addEventListener('input', updateAll);
 
     clearBtn.addEventListener('click', () => {
       valorLavagemInput.value = 0;
@@ -655,22 +526,6 @@
       backpackQtyInput.value = 0;
       backpackUnitPriceLabel.textContent = money(36000);
       totalBackpackInput.value = money(0);
-
-      partnershipMethamphetamineCheckbox.checked = false;
-      methamphetamineQtyInput.value = 0;
-      methamphetamineUnitPriceLabel.textContent = money(600);
-      totalMethamphetamineInput.value = money(0);
-
-      partnershipTorchCheckbox.checked = false;
-      torchQtyInput.value = 0;
-      torchUnitPriceLabel.textContent = money(10000);
-      totalTorchInput.value = money(0);
-
-      valorItem18Input.value = 0;
-      clientItem18Input.value = money(0);
-      ourItem18Input.value = money(0);
-      item18ClientShare.textContent = money(0);
-      item18OurShare.textContent = money(0);
 
       soldList.textContent = 'Nenhum item selecionado';
       updateAll();
