@@ -424,7 +424,20 @@
             <input type="number" id="valorLavagem" min="0" step="100" value="0" />
           </div>
           <div class="row">
-            <label for="clientLavagem">VALOR PARA O CLIENTE (65%)</label>
+            <label for="lavagemOption">TIPO DE LAVAGEM</label>
+            <select id="lavagemOption">
+              <option value="sem-parceria" data-rate="0.35">Sem parceria - 35%</option>
+              <option value="com-parceria" data-rate="0.30">Com parceria - 30%</option>
+              <option value="membro" data-rate="0.25">Membro - 25%</option>
+              <option value="gerente" data-rate="0.20">Gerente - 20%</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="lavagemValue">VALOR DA LAVAGEM</label>
+            <input type="text" id="lavagemValue" readonly value="R$ 0,00" />
+          </div>
+          <div class="row">
+            <label for="clientLavagem" id="clientLavagemLabel">VALOR PARA O CLIENTE (65%)</label>
             <input type="text" id="clientLavagem" readonly value="R$ 0,00" />
           </div>
         </div>
@@ -463,14 +476,17 @@
 
       <aside class="side-panel">
         <h3>Regra do novo produto</h3>
-        <p>Na lavagem, 65% fica com o cliente e 35% com a FAC. A comissão é paga pela liderança e gerência.</p>
+        <p>O percentual da lavagem varia conforme o tipo selecionado; o restante fica com o cliente.</p>
 
         <div class="group">
           <strong>Valores</strong>
           <ul>
             <li>Mochila com parceria: R$ 24.000</li>
             <li>Mochila sem parceria: R$ 36.000</li>
-            <li>Lavagem: 65% para o cliente e 35% para a FAC</li>
+            <li>Lavagem sem parceria: 35% para a FAC</li>
+            <li>Lavagem com parceria: 30% para a FAC</li>
+            <li>Lavagem para membro: 25% para a FAC</li>
+            <li>Lavagem para gerente: 20% para a FAC</li>
           </ul>
         </div>
       </aside>
@@ -494,6 +510,9 @@
 
     const valorLavagemInput = getInput('valorLavagem');
     const clientLavagemInput = getInput('clientLavagem');
+    const lavagemOptionSelect = getInput('lavagemOption');
+    const lavagemValueInput = getInput('lavagemValue');
+    const clientLavagemLabel = getInput('clientLavagemLabel');
 
     const partnershipBackpackCheckbox = getInput('partnershipBackpack');
     const backpackQtyInput = getInput('qtyBackpack');
@@ -507,7 +526,14 @@
 
     const updateLavagem = () => {
       const total = Number(valorLavagemInput.value) || 0;
-      clientLavagemInput.value = money(total * 0.65);
+      const selectedOption = lavagemOptionSelect.options[lavagemOptionSelect.selectedIndex];
+      const lavagemRate = Number(selectedOption.dataset.rate) || 0;
+      const lavagemValue = total * lavagemRate;
+      const clientRate = 1 - lavagemRate;
+
+      lavagemValueInput.value = money(lavagemValue);
+      clientLavagemInput.value = money(total * clientRate);
+      clientLavagemLabel.textContent = `VALOR PARA O CLIENTE (${Math.round(clientRate * 100)}%)`;
     };
 
     const updateBackpack = () => {
@@ -528,7 +554,9 @@
       const qBackpack = Number(backpackQtyInput.value) || 0;
 
       if (valorLavagem > 0) {
-        items.push(`Lavagem — ${money(valorLavagem)}`);
+        const selectedOption = lavagemOptionSelect.options[lavagemOptionSelect.selectedIndex];
+        const lavagemRate = Number(selectedOption.dataset.rate) || 0;
+        items.push(`Lavagem (${selectedOption.text}) — ${money(valorLavagem)} | FAC: ${money(valorLavagem * lavagemRate)} | Cliente: ${money(valorLavagem * (1 - lavagemRate))}`);
       }
 
       if (qBackpack > 0) {
@@ -540,12 +568,16 @@
     };
 
     valorLavagemInput.addEventListener('input', updateAll);
+    lavagemOptionSelect.addEventListener('change', updateAll);
     partnershipBackpackCheckbox.addEventListener('change', updateAll);
     backpackQtyInput.addEventListener('input', updateAll);
 
     clearBtn.addEventListener('click', () => {
       valorLavagemInput.value = 0;
+      lavagemOptionSelect.value = 'sem-parceria';
+      lavagemValueInput.value = money(0);
       clientLavagemInput.value = money(0);
+      clientLavagemLabel.textContent = 'VALOR PARA O CLIENTE (65%)';
 
       partnershipBackpackCheckbox.checked = false;
       backpackQtyInput.value = 0;
