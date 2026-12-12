@@ -462,6 +462,94 @@
           </div>
         </div>
 
+        <div class="card">
+          <div class="section-title">Pendrives</div>
+          <div class="row">
+            <label for="qtyPendriveFajuto">Pendrive fajuto — quantidade</label>
+            <input type="number" id="qtyPendriveFajuto" min="0" step="1" value="0" />
+          </div>
+          <div class="row">
+            <label for="partnershipPendriveFajuto">Fajuto com parceria</label>
+            <input type="checkbox" id="partnershipPendriveFajuto" />
+          </div>
+          <div class="row">
+            <span class="value" id="pendriveFajutoUnitPrice">R$ 3.600,00</span>
+            <label>Valor unitário</label>
+          </div>
+          <div class="row">
+            <label for="totalPendriveFajuto">Total fajuto</label>
+            <input type="text" id="totalPendriveFajuto" readonly value="R$ 0,00" />
+          </div>
+
+          <div class="row">
+            <label for="qtyPendriveComum">Pendrive comum — quantidade</label>
+            <input type="number" id="qtyPendriveComum" min="0" step="1" value="0" />
+          </div>
+          <div class="row">
+            <label for="partnershipPendriveComum">Comum com parceria</label>
+            <input type="checkbox" id="partnershipPendriveComum" />
+          </div>
+          <div class="row">
+            <span class="value" id="pendriveComumUnitPrice">R$ 4.800,00</span>
+            <label>Valor unitário</label>
+          </div>
+          <div class="row">
+            <label for="totalPendriveComum">Total comum</label>
+            <input type="text" id="totalPendriveComum" readonly value="R$ 0,00" />
+          </div>
+
+          <div class="row">
+            <label for="qtyPendriveIncomum">Pendrive incomum — quantidade</label>
+            <input type="number" id="qtyPendriveIncomum" min="0" step="1" value="0" />
+          </div>
+          <div class="row">
+            <label for="partnershipPendriveIncomum">Incomum com parceria</label>
+            <input type="checkbox" id="partnershipPendriveIncomum" />
+          </div>
+          <div class="row">
+            <span class="value" id="pendriveIncomumUnitPrice">R$ 6.600,00</span>
+            <label>Valor unitário</label>
+          </div>
+          <div class="row">
+            <label for="totalPendriveIncomum">Total incomum</label>
+            <input type="text" id="totalPendriveIncomum" readonly value="R$ 0,00" />
+          </div>
+
+          <div class="row">
+            <label for="qtyPendriveRaro">Pendrive raro — quantidade</label>
+            <input type="number" id="qtyPendriveRaro" min="0" step="1" value="0" />
+          </div>
+          <div class="row">
+            <label for="partnershipPendriveRaro">Raro com parceria</label>
+            <input type="checkbox" id="partnershipPendriveRaro" />
+          </div>
+          <div class="row">
+            <span class="value" id="pendriveRaroUnitPrice">R$ 14.400,00</span>
+            <label>Valor unitário</label>
+          </div>
+          <div class="row">
+            <label for="totalPendriveRaro">Total raro</label>
+            <input type="text" id="totalPendriveRaro" readonly value="R$ 0,00" />
+          </div>
+
+          <div class="row">
+            <label for="qtyPendriveEspecial">Pendrive especial — quantidade</label>
+            <input type="number" id="qtyPendriveEspecial" min="0" step="1" value="0" />
+          </div>
+          <div class="row">
+            <label for="partnershipPendriveEspecial">Especial com parceria</label>
+            <input type="checkbox" id="partnershipPendriveEspecial" />
+          </div>
+          <div class="row">
+            <span class="value" id="pendriveEspecialUnitPrice">R$ 30.000,00</span>
+            <label>Valor unitário</label>
+          </div>
+          <div class="row">
+            <label for="totalPendriveEspecial">Total especial</label>
+            <input type="text" id="totalPendriveEspecial" readonly value="R$ 0,00" />
+          </div>
+        </div>
+
       <div class="card total-summary" id="grandSummary">
         <div class="section-title">Resumo total</div>
         <div class="row">
@@ -487,6 +575,11 @@
             <li>Lavagem com parceria: 30% para a FAC</li>
             <li>Lavagem para membro: 25% para a FAC</li>
             <li>Lavagem para gerente: 20% para a FAC</li>
+            <li>Pendrive fajuto: R$ 3.000 com parceria / R$ 3.600 sem</li>
+            <li>Pendrive comum: R$ 4.200 com parceria / R$ 4.800 sem</li>
+            <li>Pendrive incomum: R$ 6.600 com parceria / R$ 6.600 sem</li>
+            <li>Pendrive raro: R$ 14.400 com parceria / R$ 17.280 sem</li>
+            <li>Pendrive especial: R$ 30.000 com parceria / R$ 31.200 sem</li>
           </ul>
         </div>
       </aside>
@@ -519,6 +612,14 @@
     const backpackUnitPriceLabel = getInput('backpackUnitPrice');
     const totalBackpackInput = getInput('totalBackpack');
 
+    const pendriveProducts = [
+      { id: 'Fajuto', name: 'Pendrive fajuto', partnershipPrice: 3000, regularPrice: 3600 },
+      { id: 'Comum', name: 'Pendrive comum', partnershipPrice: 4200, regularPrice: 4800 },
+      { id: 'Incomum', name: 'Pendrive incomum', partnershipPrice: 6600, regularPrice: 6600 },
+      { id: 'Raro', name: 'Pendrive raro', partnershipPrice: 14400, regularPrice: 17280 },
+      { id: 'Especial', name: 'Pendrive especial', partnershipPrice: 30000, regularPrice: 31200 }
+    ];
+
     const soldList = getInput('soldList');
 
     const lastUpdate = getInput('lastUpdate');
@@ -545,9 +646,23 @@
       totalBackpackInput.value = money(total);
     };
 
+    const updatePendrives = () => {
+      pendriveProducts.forEach((product) => {
+        const partnershipCheckbox = getInput(`partnershipPendrive${product.id}`);
+        const qtyInput = getInput(`qtyPendrive${product.id}`);
+        const unitPriceLabel = getInput(`pendrive${product.id}UnitPrice`);
+        const totalInput = getInput(`totalPendrive${product.id}`);
+        const unitPrice = partnershipCheckbox.checked ? product.partnershipPrice : product.regularPrice;
+
+        unitPriceLabel.textContent = money(unitPrice);
+        totalInput.value = money((Number(qtyInput.value) || 0) * unitPrice);
+      });
+    };
+
     const updateAll = () => {
       updateLavagem();
       updateBackpack();
+      updatePendrives();
 
       const items = [];
       const valorLavagem = Number(valorLavagemInput.value) || 0;
@@ -564,6 +679,16 @@
         items.push(`${qBackpack}x Mochila — ${money(qBackpack * backpackPrice)}`);
       }
 
+      pendriveProducts.forEach((product) => {
+        const partnershipCheckbox = getInput(`partnershipPendrive${product.id}`);
+        const qty = Number(getInput(`qtyPendrive${product.id}`).value) || 0;
+        if (qty > 0) {
+          const unitPrice = partnershipCheckbox.checked ? product.partnershipPrice : product.regularPrice;
+          const partnership = partnershipCheckbox.checked ? 'com parceria' : 'sem parceria';
+          items.push(`${qty}x ${product.name} (${partnership}) — ${money(qty * unitPrice)}`);
+        }
+      });
+
       soldList.innerHTML = items.length ? items.join('<br>') : 'Nenhum item selecionado';
     };
 
@@ -571,6 +696,10 @@
     lavagemOptionSelect.addEventListener('change', updateAll);
     partnershipBackpackCheckbox.addEventListener('change', updateAll);
     backpackQtyInput.addEventListener('input', updateAll);
+    pendriveProducts.forEach((product) => {
+      getInput(`partnershipPendrive${product.id}`).addEventListener('change', updateAll);
+      getInput(`qtyPendrive${product.id}`).addEventListener('input', updateAll);
+    });
 
     clearBtn.addEventListener('click', () => {
       valorLavagemInput.value = 0;
@@ -583,6 +712,11 @@
       backpackQtyInput.value = 0;
       backpackUnitPriceLabel.textContent = money(36000);
       totalBackpackInput.value = money(0);
+
+      pendriveProducts.forEach((product) => {
+        getInput(`partnershipPendrive${product.id}`).checked = false;
+        getInput(`qtyPendrive${product.id}`).value = 0;
+      });
 
       soldList.textContent = 'Nenhum item selecionado';
       updateAll();
